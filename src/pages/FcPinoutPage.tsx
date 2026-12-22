@@ -297,16 +297,9 @@ export function FcPinoutPage() {
     renderer.domElement.addEventListener('pointerup', onPointerUp)
     window.addEventListener('resize', onResize)
 
-    const clock = new THREE.Clock()
     let rafId = 0
     const animate = () => {
       rafId = requestAnimationFrame(animate)
-      const t = clock.getElapsedTime()
-      const sel = selectedIdRef.current
-      if (sel && portMeshes.has(sel) && sel !== hoveredIdRef.current) {
-        const entry = portMeshes.get(sel)!
-        ;(entry.boxMesh.material as THREE.MeshBasicMaterial).opacity = 0.12 + 0.08 * Math.sin(t * 4)
-      }
       controls.update()
       renderer.render(scene, camera)
     }
@@ -370,11 +363,9 @@ export function FcPinoutPage() {
 
       <aside className="fc-pinout-left">
         <div className="fc-pinout-brand">
-          <h1>
-            Aegis-FC V1.0 <span className="fc-pinout-badge">3D Guide</span>
-          </h1>
+          <h1>AEGIS FC v1.0</h1>
           <p className="fc-pinout-sub">
-            Target: <code>{isPx4 ? 'aegis_fc-v1_default' : 'AEGIS_FC_H743'}</code>
+            {isPx4 ? 'aegis_fc-v1_default' : 'AEGIS_FC_H743'}
           </p>
           <div className="fc-fw-switch">
             <button
@@ -462,17 +453,22 @@ export function FcPinoutPage() {
         )}
         {!isLoaded && <div className="fc-loading-overlay">{loadText}</div>}
         <div className="fc-hint-bar">
-          Di chuột lên cổng trên mạch để làm sáng · Click để khóa &amp; xem hướng dẫn · Kéo để xoay 360°
+          Kéo để xoay · Cuộn để thu phóng · Click cổng để xem chân
         </div>
       </main>
 
       <aside className="fc-pinout-right" data-selectable>
         <div className="fc-detail-header">
-          <div className="fc-detail-meta">
-            <span className="fc-detail-id">{selectedPort.id}</span>
-            <span className="fc-detail-chip">{selectedPort.connector}</span>
-            <span className="fc-detail-chip">Mặt {selectedPort.side}</span>
-            <span className={`fc-status-chip ${effStatus}`}>{statusText}</span>
+          <div className="fc-detail-meta-line">
+            <div className="fc-detail-meta-left">
+              <span className="fc-detail-id">{selectedPort.id}</span>
+              <span>{selectedPort.connector}</span>
+              <span>· {selectedPort.side}</span>
+            </div>
+            <span className="fc-status-inline">
+              <span className={`fc-dot ${effStatus}`} />
+              {statusText}
+            </span>
           </div>
           <h2 className="fc-detail-title">{selectedPort.name}</h2>
           <p className="fc-detail-summary">{summaryText}</p>
