@@ -13,6 +13,7 @@ import {
   PlannedModulePage,
   DocsPage,
   AegisFcDocsPage,
+  FcPinoutPage,
   AegisTxDocsPage,
   AboutPage,
 } from './lib/prefetch'
@@ -38,6 +39,7 @@ export default function App() {
             <Route path="configurator/rx-module" element={<PlannedModulePage name="AEGIS RX Module" path="rx-module" />} />
             <Route path="docs" element={<DocsPage />} />
             <Route path="docs/fc" element={<AegisFcDocsPage />} />
+            <Route path="docs/fc/pinout" element={<FcPinoutPage />} />
             <Route path="docs/aegis-fc" element={<Navigate to="/docs/fc" replace />} />
             <Route path="docs/controller" element={<AegisTxDocsPage />} />
             <Route path="docs/aegis-tx" element={<Navigate to="/docs/controller" replace />} />

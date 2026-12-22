@@ -12,6 +12,7 @@ const loaders = {
   plannedModule: () => import('../pages/configurator/PlannedModulePage').then(m => ({ default: m.PlannedModulePage })),
   docs: () => import('../pages/DocsPage').then(m => ({ default: m.DocsPage })),
   aegisFcDocs: () => import('../pages/AegisFcDocsPage').then(m => ({ default: m.AegisFcDocsPage })),
+  fcPinout: () => import('../pages/FcPinoutPage').then(m => ({ default: m.FcPinoutPage })),
   aegisTxDocs: () => import('../pages/AegisTxDocsPage').then(m => ({ default: m.AegisTxDocsPage })),
   about: () => import('../pages/AboutPage').then(m => ({ default: m.AboutPage })),
 }
@@ -27,6 +28,7 @@ export const ControllerConfiguratorPage = lazy(loaders.controllerConfigurator)
 export const PlannedModulePage = lazy(loaders.plannedModule)
 export const DocsPage = lazy(loaders.docs)
 export const AegisFcDocsPage = lazy(loaders.aegisFcDocs)
+export const FcPinoutPage = lazy(loaders.fcPinout)
 export const AegisTxDocsPage = lazy(loaders.aegisTxDocs)
 export const AboutPage = lazy(loaders.about)
 
@@ -45,6 +47,7 @@ export function prefetchPath(path: string) {
   else if (path.startsWith('/configurator/')) loader = loaders.plannedModule
   else if (path === '/docs') loader = loaders.docs
   else if ((path === '/docs/aegis-fc' || path === '/docs/fc')) loader = loaders.aegisFcDocs
+  else if (path === '/docs/fc/pinout') loader = loaders.fcPinout
   else if ((path === '/docs/aegis-tx' || path === '/docs/controller')) loader = loaders.aegisTxDocs
   else if (path === '/about') loader = loaders.about
 

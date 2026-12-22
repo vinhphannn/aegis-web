@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { firmwareURL } from '../../lib/firmware'
 import { fcSource } from '../../lib/firmwareSources'
 import { DevicePage } from './DevicePage'
@@ -16,6 +17,7 @@ export function FcConfiguratorPage() {
       <h2 id="setup-heading">FC installation</h2>
       <p>Direct browser flashing for FC is not available yet. Use QGroundControl with the matching AEGIS FC v1 firmware.</p>
       <ol><li>Remove propellers and back up parameters.</li><li>Open Vehicle Setup → Firmware → Advanced settings → Custom firmware, then select the downloaded .px4 file.</li><li>Verify sensors and calibration after reboot. <a className="text-link" href="https://docs.px4.io/main/en/config/firmware">PX4 instructions ↗</a></li></ol>
+      <p><Link className="text-link" to="/docs/fc/pinout?fw=px4">Open Interactive 3D Pinout &amp; Wiring Guide →</Link></p>
     </section>
   </DevicePage>
 }
