@@ -19,6 +19,9 @@ export function DocsPage() {
           <Link to="/docs/fc">AEGIS FC Documentation</Link>
         </li>
         <li>
+          <Link to="/docs/fc/pinout?fw=px4">AEGIS FC 3D Pinout &amp; Wiring Guide (PX4 &amp; Betaflight)</Link>
+        </li>
+        <li>
           <Link to="/docs/controller">AEGIS Controller Documentation</Link>
         </li>
       </ul>

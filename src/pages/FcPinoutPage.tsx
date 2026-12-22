@@ -466,7 +466,7 @@ export function FcPinoutPage() {
         </div>
       </main>
 
-      <aside className="fc-pinout-right">
+      <aside className="fc-pinout-right" data-selectable>
         <div className="fc-detail-header">
           <div className="fc-detail-meta">
             <span className="fc-detail-id">{selectedPort.id}</span>
